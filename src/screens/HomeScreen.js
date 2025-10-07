@@ -10,6 +10,7 @@ import {
   ImageBackground,
   FlatList,
   Modal,
+  Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
@@ -20,7 +21,6 @@ import {
   FontAwesome5,
   Feather,
 } from '@expo/vector-icons';
-import LottieView from 'lottie-react-native';
 
 const { width, height } = Dimensions.get('window');
 
@@ -49,7 +49,9 @@ const FeatureCard = ({ icon, title, description, color, onPress, delay }) => {
   }, []);
 
   const handlePress = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    if (Platform.OS !== 'web') {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    }
     Animated.sequence([
       Animated.timing(scaleAnim, {
         toValue: 0.95,
@@ -150,7 +152,9 @@ const QuickActionButton = ({ icon, label, onPress, color }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const handlePress = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    if (Platform.OS !== 'web') {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
     Animated.sequence([
       Animated.timing(scaleAnim, {
         toValue: 0.9,

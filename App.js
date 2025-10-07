@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, Animated, StatusBar } from 'react-native';
+import { StyleSheet, View, Animated, StatusBar, Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -48,7 +48,9 @@ const AnimatedTabIcon = ({ name, color, focused, IconComponent }) => {
 
   React.useEffect(() => {
     if (focused) {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      if (Platform.OS !== 'web') {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      }
       Animated.parallel([
         Animated.spring(scaleAnim, {
           toValue: 1.2,
